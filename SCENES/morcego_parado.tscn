@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://jjv3kq6d1b"]
+
+[ext_resource type="Texture2D" uid="uid://dcb8grpm26r4o" path="res://assets/Enemies/Bat/Flying (46x30).png" id="1_dnlkx"]
+[ext_resource type="Script" uid="uid://bqk7i3l8fovh2" path="res://SCENES/morcego_parado.gd" id="1_xbjrj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbjrj"]
+atlas = ExtResource("1_dnlkx")
+region = Rect2(0, 0, 46, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yk8wh"]
+atlas = ExtResource("1_dnlkx")
+region = Rect2(46, 0, 46, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpkdp"]
+atlas = ExtResource("1_dnlkx")
+region = Rect2(92, 0, 46, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecs8n"]
+atlas = ExtResource("1_dnlkx")
+region = Rect2(138, 0, 46, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvw1v"]
+atlas = ExtResource("1_dnlkx")
+region = Rect2(184, 0, 46, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c2rh"]
+atlas = ExtResource("1_dnlkx")
+region = Rect2(230, 0, 46, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwc2q"]
+atlas = ExtResource("1_dnlkx")
+region = Rect2(276, 0, 46, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hywq6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbjrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yk8wh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpkdp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ecs8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvw1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c2rh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwc2q")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnlkx"]
+
+[node name="MorcegoParado" type="Area2D" unique_id=1241259755]
+script = ExtResource("1_xbjrj")
+velocidade = 100.0
+distancia = 50.0
+
+[node name="BatStopped" type="Area2D" parent="." unique_id=967246539]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BatStopped" unique_id=1774237023]
+sprite_frames = SubResource("SpriteFrames_hywq6")
+autoplay = "default"
+frame_progress = 0.67912596
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=837404455]
+shape = SubResource("RectangleShape2D_dnlkx")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
